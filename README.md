@@ -166,10 +166,10 @@ On the fallback it is an inference, and usually a good one, but it cannot see ta
 
 ### Updating the alternation programme
 
-Heathrow publishes a new programme each year. The current table ships as `custom_components/heathrow_arrivals/runway_alternation_2026.json`. To add a year, run the converter against the published PDF:
+Heathrow publishes a new programme each year. The tables ship as `custom_components/heathrow_arrivals/runway_alternation_<year>.json`, currently covering 2026 and 2027 (weeks commencing 5 January 2026 to 27 December 2027). To add a year, run the converter against the published PDF:
 
 ```bash
-python3 scripts/build_alternation_table.py ~/Downloads/Heathrow_Runway_Alternation_Programme_2027.pdf
+python3 scripts/build_alternation_table.py ~/Downloads/Heathrow_Runway_Alternation_Programme_2028.pdf
 ```
 
 It validates the parse before writing — 52 contiguous Monday weeks per page, a day-time pair that swaps every week, and a night alternative that is the primary runway's other end — then writes `runway_alternation_<year>.json` beside the existing one. Every year present is loaded, so nothing else needs changing. Requires `pdftotext` (poppler).
@@ -183,7 +183,7 @@ Since Home Assistant 2026.3 a custom integration ships its own brand images, so 
 ## Related
 
 - [Home Assistant Flightradar24](https://github.com/AlexandrErohin/home-assistant-flightradar24) — count aircraft over your location; pair it with a Utility Meter helper for incremental counts.
-- [Heathrow Landings](https://github.com/anthonyjhicks/heathrow-landings) — an earlier integration of mine carrying the 2024 schedule only. The `Planned Rwy` sensors here supersede it.
+- [Heathrow Landings](https://github.com/anthonyjhicks/heathrow-landings) — an earlier integration of mine carrying the published schedule only. The `Planned Rwy` sensors here supersede it.
 
 ## Credits
 
